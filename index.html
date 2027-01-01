@@ -172,7 +172,10 @@ footer .cols{display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr
 <script>
 (async () => {
 try {
-  const parts = await Promise.all(['datos-1.json','datos-2.json'].map(f => fetch(f + '?v=' + Date.now(), {cache:'no-store'}).then(r => { if (!r.ok) throw 0; return r.json(); })));
+  const load = f => new Promise((ok, ko) => { const sc = document.createElement('script'); sc.src = f + '?v=' + Date.now(); sc.onload = ok; sc.onerror = ko; document.head.appendChild(sc); });
+  await Promise.all([load('datos-1.js'), load('datos-2.js')]);
+  const parts = [window.DATOS_1, window.DATOS_2];
+  if (!parts[0] || !parts[1]) throw 0;
   document.getElementById('datos').textContent = JSON.stringify({actualizado: parts[0].actualizado, eventos: parts.flatMap(p => p.eventos)});
 } catch (err) {}
 const data = JSON.parse(document.getElementById('datos').textContent);
