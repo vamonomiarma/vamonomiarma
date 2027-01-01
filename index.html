@@ -1,0 +1,334 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>vamonomiarma · Qué hacer en Sevilla</title>
+<meta name="claude:search" content="Agenda diaria de eventos en Sevilla: conciertos, teatro, humor, planes de Navidad, exposiciones y planes en familia. Se filtra por hoy, fin de semana o semana y por categoría, con fecha, hora, lugar, precio y enlace a la fuente. Estilo de cartel sevillano en azul azulejo, blanco y amarillo albero.">
+<meta name="description" content="Qué hacer hoy en Sevilla: agenda diaria de conciertos, teatro, humor, Navidad y exposiciones, actualizada cada mañana.">
+<style>
+/* VOICE: cartel de feria sevillano, alegre y directo, para el que busca plan ya.
+   IDEA: tablón de carteles pegados en un muro de azulejo.
+   PICTURE: Giralda y caseríos sobre cielo de tarde, con franja de azulejo.
+   COLOUR and TYPE: azul azulejo dominante, blanco cal, amarillo albero de acento; Barlow Condensed + Inter.
+   LAYOUT: cabecera-cartel a sangre, filtros, lista con fechas colgantes grandes, pie con fuentes. */
+:root{color-scheme:light dark;--bg:light-dark(#ffffff,#0c1a33);--ink:light-dark(#0f1e3a,#eef2fa);--soft:light-dark(#5a6680,#a9b4cc);--blue:#143f86;--blue2:light-dark(#e8eefa,#15284d);--albero:#e8a92a;--line:light-dark(#dfe5f0,#24365c)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 Inter,system-ui,sans-serif;overflow-x:clip}
+h1,h2,h3{font-family:"Barlow Condensed","Arial Narrow","Roboto Condensed","Helvetica Neue",sans-serif-condensed,sans-serif;line-height:1.05;margin:0;text-wrap:balance}
+a{color:inherit}
+.band{padding:clamp(28px,4vw,64px) max(5vw,16px)}
+.wrap{max-width:1240px;margin:0 auto}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+</style>
+</head>
+<body>
+
+<style>
+.hero{padding:0!important;background:linear-gradient(180deg,rgba(10,22,46,.5) 0%,rgba(10,22,46,0) 16%),url(portada-sevilla.jpg) center 30%/cover no-repeat,var(--blue);color:#fff;position:relative;overflow:hidden;min-height:clamp(420px,50vw,680px);display:flex;align-items:flex-end}
+.hero .wrap{width:100%;max-width:none}
+.hero .bar{background:rgba(10,22,46,.84);padding:14px max(5vw,16px,calc((100% - 1240px)/2));display:flex;flex-wrap:wrap;align-items:baseline;gap:2px 20px}
+.hero h1{font-size:clamp(26px,3.2vw,40px);font-weight:800;text-transform:none}
+.hero h1 b{color:var(--albero);font-weight:800}
+.hero h1 small{font-size:.6em;font-weight:600;margin-left:.35em;color:#fff}
+.hero p{color:#cfdaf2;margin:0;font-size:14px}
+.today{position:absolute;z-index:1;top:clamp(14px,2.2vw,26px);left:max(5vw,16px,calc((100% - 1240px)/2));margin:0;background:var(--albero);color:#13203d;font-weight:600;padding:6px 12px;border-radius:4px;font-size:15px;box-shadow:0 2px 10px rgba(0,0,0,.25)}
+.tiles{height:26px;background:repeating-linear-gradient(90deg,#fff 0 22px,var(--albero) 22px 26px,#fff 26px 48px,var(--blue) 48px 52px);opacity:.95}
+@media(max-width:700px){.hero{min-height:460px;background-position:center,50% center,center}.hero h1 small{display:block;margin:2px 0 0}}
+</style>
+<header class="hero band">
+ <div class="wrap">
+  <div class="bar">
+   <h1><b>vamonomiarma</b><small>qué hacer en Sevilla hoy, este finde y esta semana</small></h1>
+   <p>Conciertos, teatro, humor, Navidad y exposiciones, actualizado varias veces al día.</p>
+  </div>
+  <template class="scene-old">
+   <svg viewBox="0 0 400 300" preserveAspectRatio="xMidYMax meet">
+    <defs><linearGradient id="sky" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#2b5fb8"/><stop offset="1" stop-color="#f3b34a"/></linearGradient>
+    <linearGradient id="tw" x1="0" x2="1"><stop offset="0" stop-color="#f6d9a8"/><stop offset=".6" stop-color="#e9b56a"/><stop offset="1" stop-color="#c98a3e"/></linearGradient></defs>
+    <circle cx="300" cy="200" r="70" fill="url(#sky)" opacity=".55"/>
+    <circle cx="300" cy="215" r="34" fill="#ffd26b" opacity=".9"/>
+    <!-- Giralda -->
+    <g transform="translate(185,0)">
+     <rect x="0" y="120" width="56" height="180" fill="url(#tw)"/>
+     <rect x="0" y="120" width="14" height="180" fill="#fff" opacity=".25"/>
+     <rect x="6" y="88" width="44" height="34" fill="#f2cf93"/>
+     <rect x="12" y="62" width="32" height="28" fill="#f6dcae"/>
+     <rect x="18" y="40" width="20" height="24" fill="#f2cf93"/>
+     <path d="M20 40 L28 18 L36 40Z" fill="#e8a92a"/>
+     <line x1="28" y1="18" x2="28" y2="4" stroke="#e8a92a" stroke-width="2"/>
+     <g fill="#143f86" opacity=".55"><rect x="12" y="140" width="8" height="16" rx="4"/><rect x="36" y="140" width="8" height="16" rx="4"/><rect x="12" y="190" width="8" height="16" rx="4"/><rect x="36" y="190" width="8" height="16" rx="4"/><rect x="24" y="96" width="8" height="14" rx="4"/></g>
+    </g>
+    <!-- caserío -->
+    <g>
+     <rect x="0" y="230" width="90" height="70" fill="#fff"/><rect x="0" y="222" width="90" height="10" fill="#c4502f"/>
+     <rect x="95" y="210" width="80" height="90" fill="#f6efe2"/><rect x="95" y="202" width="80" height="10" fill="#b8472a"/>
+     <rect x="250" y="235" width="70" height="65" fill="#fff"/><rect x="250" y="227" width="70" height="10" fill="#c4502f"/>
+     <rect x="325" y="215" width="75" height="85" fill="#f8f1e4"/><rect x="325" y="207" width="75" height="10" fill="#b8472a"/>
+     <g fill="#143f86"><rect x="18" y="250" width="14" height="22"/><rect x="55" y="250" width="14" height="22"/><rect x="115" y="232" width="14" height="22"/><rect x="145" y="232" width="14" height="22"/><rect x="268" y="252" width="14" height="22"/><rect x="345" y="236" width="14" height="22"/><rect x="372" y="236" width="14" height="22"/></g>
+     <g fill="#e8a92a"><rect x="16" y="272" width="18" height="4"/><rect x="113" y="254" width="18" height="4"/><rect x="343" y="258" width="18" height="4"/></g>
+    </g>
+   </svg>
+  </template>
+ </div>
+</header>
+<div class="tiles"></div>
+
+<style>
+.controls{position:sticky;top:0;z-index:5;background:var(--bg);border-bottom:1px solid var(--line);padding:12px max(5vw,16px)}
+.row{display:flex;flex-wrap:wrap;gap:8px;max-width:1240px;margin:0 auto}
+.row+.row{margin-top:8px}
+.chip{font:600 15px Inter,sans-serif;min-height:44px;padding:0 16px;border-radius:22px;border:1.5px solid var(--line);background:transparent;color:var(--ink);cursor:pointer}
+.chip[aria-pressed=true]{background:var(--blue);border-color:var(--blue);color:#fff}
+.chip.c[aria-pressed=true]{background:var(--albero);border-color:var(--albero);color:#13203d}
+.chip:focus-visible,.search:focus-visible{outline:3px solid var(--albero);outline-offset:2px}
+.search{flex:1 1 220px;font:16px Inter,sans-serif;min-height:44px;padding:0 14px;border-radius:22px;border:1.5px solid var(--line);background:var(--blue2);color:var(--ink)}
+.sel{flex:0 1 230px;font:600 15px Inter,sans-serif;min-height:44px;padding:0 14px;border-radius:22px;border:1.5px solid var(--line);background:var(--blue2);color:var(--ink);cursor:pointer}
+.sel:focus-visible{outline:3px solid var(--albero);outline-offset:2px}
+@media(max-width:600px){.sel{flex:1 1 140px}}
+.dates{align-items:center}
+.row[hidden]{display:none!important}
+.dates label{display:flex;align-items:center;gap:8px;font-weight:600;font-size:15px}
+.dates input{font:16px Inter,sans-serif;min-height:44px;padding:0 12px;border-radius:22px;border:1.5px solid var(--line);background:var(--blue2);color:var(--ink)}
+.dates input:focus-visible{outline:3px solid var(--albero);outline-offset:2px}
+.dates .hint{color:var(--soft);font-size:14px}
+.dates button{font:600 14px Inter,sans-serif;min-height:40px;padding:0 14px;border-radius:20px;border:1.5px solid var(--line);background:transparent;color:var(--ink);cursor:pointer}
+@media(max-width:600px){.controls{position:static}}
+</style>
+<nav class="controls" aria-label="Filtros">
+ <div class="row filtros"><select class="sel" id="cuando" aria-label="Cuándo"></select><select class="sel" id="cats" aria-label="Tipo de plan"></select><input class="search" id="q" type="search" enterkeyhint="search" placeholder="Buscar artista, sala o plan" aria-label="Buscar"></div>
+ <div class="row dates" id="fechas" hidden><label>Desde <input type="date" id="d1"></label><label>Hasta <input type="date" id="d2"></label><button type="button" id="dclear">Borrar</button><span class="hint">Para un solo día, rellena solo «Desde».</span></div>
+
+</nav>
+
+<style>
+.list{max-width:1240px;margin:0 auto}
+.count{color:var(--soft);margin:0 0 18px}
+.day{display:grid;grid-template-columns:120px minmax(0,1fr);gap:20px;padding:22px 0;border-top:1px solid var(--line)}
+.date{font-family:"Barlow Condensed",sans-serif;line-height:.95}
+.date .n{font-size:56px;font-weight:800;color:var(--blue)}
+:root[data-theme=dark] .date .n{color:var(--albero)}
+@media(prefers-color-scheme:dark){:root:not([data-theme=light]) .date .n{color:var(--albero)}}
+.date .w{font-size:20px;font-weight:600;text-transform:capitalize;color:var(--soft)}
+.ev{display:grid;grid-template-columns:72px minmax(0,1fr);gap:4px 16px;padding:12px 0}
+.ev+.ev{border-top:1px dashed var(--line)}
+.time{font-weight:600;white-space:nowrap;color:var(--soft);padding-top:3px}
+.ev h3{font-size:26px;font-weight:600}
+.meta{color:var(--soft);font-size:15px}
+.meta span{white-space:nowrap}
+.tag{display:inline-block;font-size:13px;font-weight:600;padding:2px 9px;border-radius:10px;background:var(--blue2);color:var(--ink);margin-right:6px}
+.src{font-size:14px}
+.buy{display:inline-block;font-weight:600;font-size:15px;padding:7px 16px;border-radius:18px;background:var(--albero);color:#13203d;text-decoration:none;margin:6px 12px 2px 0}
+.buy:hover{filter:brightness(1.06)}
+.buy:focus-visible{outline:3px solid var(--blue);outline-offset:2px}
+.cd{display:inline-flex;align-items:center;gap:6px;font-size:12px;font-weight:600;padding:2px 9px;border-radius:10px;background:#c4502f;color:#fff;font-variant-numeric:tabular-nums;margin:2px 0 4px}
+.cd::before{content:"";width:6px;height:6px;border-radius:50%;background:#fff;animation:cdp 1s ease-in-out infinite}
+@keyframes cdp{50%{opacity:.25}}
+.empty{padding:40px 0;color:var(--soft)}
+@media(max-width:600px){.day{grid-template-columns:1fr;gap:4px}.date .n{font-size:44px}.date{display:flex;gap:10px;align-items:baseline}.ev{grid-template-columns:58px minmax(0,1fr)}.ev h3{font-size:23px}}
+</style>
+<style>
+.ventas{background:var(--blue2)}
+.ventas h2{font-size:clamp(30px,4vw,44px);margin-bottom:6px}
+.vgrid{display:grid;grid-template-columns:repeat(auto-fill,minmax(260px,1fr));gap:14px}
+.vcard{background:var(--bg);border:1px solid var(--line);border-left:6px solid var(--blue);border-radius:10px;padding:14px 16px}
+.vcard.pronto{border-left-color:var(--albero)}
+.vcard h3{font-size:24px;font-weight:600;margin:8px 0 4px}
+.vbadge{display:inline-block;font-size:13px;font-weight:600;padding:3px 10px;border-radius:10px;background:var(--albero);color:#13203d}
+.vbadge.ya{background:var(--blue);color:#fff}
+</style>
+<section class="band ventas" id="ventas" hidden>
+ <div class="list">
+  <h2>Entradas: que no se te escapen</h2>
+  <p class="count">Grandes conciertos y eventos de los próximos meses, y cuándo salen a la venta sus entradas.</p>
+  <div id="ventasOut"></div>
+ </div>
+</section>
+<main class="band">
+ <div class="list">
+  <p class="count" id="count"></p>
+  <div id="out"></div>
+ </div>
+</main>
+
+<style>
+footer{background:var(--blue);color:#dbe5fb;font-size:15px}
+footer h2{color:#fff;font-size:30px;margin-bottom:10px}
+footer a{color:#fff}
+footer .cols{display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:24px;max-width:1240px;margin:0 auto}
+</style>
+<div class="tiles"></div>
+<footer class="band">
+ <div class="cols">
+  <div><h2>Cómo funciona</h2><p>Cada mañana repasamos las agendas y webs oficiales de la ciudad y añadimos los planes nuevos. Horarios y precios pueden cambiar: confirma siempre en el enlace de la fuente antes de ir.</p><p id="upd"></p><p><strong>Privacidad y cookies:</strong> esta web no usa cookies de seguimiento ni publicidad, ni carga servicios de terceros. Solo guarda en tu propio navegador los filtros que eliges, para recordarlos en tu próxima visita. Algunos botones de «Comprar entradas» son enlaces de afiliado: si compras a través de ellos podemos recibir una pequeña comisión, sin que a ti te cueste nada más. Siempre enlazamos a la venta oficial, nunca a reventa.</p></div>
+  <div><h2>¿Organizas un evento?</h2><p>Si quieres que tu concierto, obra o actividad aparezca en la agenda, escríbenos a través de nuestras redes.</p></div>
+ </div>
+</footer>
+
+<script type="application/json" id="datos">
+{"actualizado":"2027-01-01","eventos":[]}
+</script>
+<script>
+(async () => {
+try {
+  const parts = await Promise.all(['datos-1.json','datos-2.json'].map(f => fetch(f + '?v=' + Date.now(), {cache:'no-store'}).then(r => { if (!r.ok) throw 0; return r.json(); })));
+  document.getElementById('datos').textContent = JSON.stringify({actualizado: parts[0].actualizado, eventos: parts.flatMap(p => p.eventos)});
+} catch (err) {}
+const data = JSON.parse(document.getElementById('datos').textContent);
+const ev = data.eventos;
+const esc = s => String(s ?? '').replace(/[&<>"']/g, ch => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[ch]));
+const parse = s => { const [y,m,d] = s.split('-').map(Number); return new Date(y, m-1, d); };
+const AWIN_ID = '3208486';
+const buyLink = e => { if (!e.e) return null; try { const u = new URL(e.e); if (u.protocol !== 'https:') return null; if (/(^|\.)entradas\.com$/.test(u.hostname)) return {href: 'https://www.awin1.com/cread.php?awinmid=24761&awinaffid=' + AWIN_ID + '&ued=' + encodeURIComponent(e.e), aff: true}; return {href: e.e, aff: false}; } catch (x) { return null; } };
+const buyHtml = e => { const b = buyLink(e); return b ? `<a class="buy" href="${esc(b.href)}" target="_blank" rel="${b.aff ? 'sponsored ' : ''}noopener">Comprar entradas</a>` : ''; };
+const srcHtml = e => `<div class="src">${buyHtml(e)}<a href="${esc(e.s)}" target="_blank" rel="noopener">${e.e ? 'Ver fuente' : 'Ver fuente y entradas'}</a></div>`;
+const key = d => d.getFullYear() + '-' + String(d.getMonth()+1).padStart(2,'0') + '-' + String(d.getDate()).padStart(2,'0');
+const now = new Date(); const today = new Date(now.getFullYear(), now.getMonth(), now.getDate());
+const addDays = (d,n) => new Date(d.getFullYear(), d.getMonth(), d.getDate()+n);
+const fmtLong = d => d.toLocaleDateString('es-ES',{weekday:'long', day:'numeric', month:'long'});
+document.getElementById('upd').textContent = 'Última actualización: ' + fmtLong(parse(data.actualizado)) + '.';
+
+const dow = today.getDay();
+const toFri = (5 - dow + 7) % 7;
+const weekendStart = dow === 0 || dow === 6 ? today : addDays(today, toFri);
+const weekendEnd = addDays(today, dow === 0 ? 0 : (7 - dow) % 7);
+const ranges = {
+  hoy: ['Hoy', today, today],
+  finde: ['Este finde', weekendStart, weekendEnd],
+  semana: ['Próximos 7 días', today, addDays(today, 6)],
+  todo: ['Todo', today, addDays(today, 365)]
+};
+ranges.fechas = ['Elegir fechas', today, today];
+const fmtShort = d => d.toLocaleDateString('es-ES', {weekday:'short', day:'numeric', month:'short'});
+const rng = () => {
+  if (state.r !== 'fechas') return ranges[state.r];
+  const v1 = document.getElementById('d1').value, v2 = document.getElementById('d2').value;
+  const a = v1 ? parse(v1) : (v2 ? parse(v2) : today);
+  let b = v2 ? parse(v2) : a;
+  if (b < a) b = a;
+  return [+a === +b ? 'el ' + fmtShort(a) : 'del ' + fmtShort(a) + ' al ' + fmtShort(b), a, b];
+};
+const GRATIS = 'Gratis';
+const isFree = e => /\b(gratis|gratuit[oa]s?|entrada libre)\b/.test(norm(e.p));
+const inCat = (e, cat) => cat === 'Todas' || (cat === GRATIS ? isFree(e) : e.c === cat);
+const cats = ['Todas', GRATIS, ...[...new Set(ev.map(e => e.c))].sort()];
+let state = {r:'semana', c:'Todas', q:''};
+try { const s = JSON.parse(localStorage.getItem('sevilla-filtros') || '{}'); if (ranges[s.r]) state.r = s.r; if (cats.includes(s.c)) state.c = s.c; } catch(e) {}
+
+const cuando = document.getElementById('cuando'), catBox = document.getElementById('cats');
+const fechasRow = document.getElementById('fechas'), d1 = document.getElementById('d1'), d2 = document.getElementById('d2');
+d1.min = d2.min = key(today);
+const useDates = () => { if (state.r !== 'fechas') { state.r = 'fechas'; save(); drawChips(); } render(); };
+const onD1 = () => { if (d2.value && d1.value && d2.value < d1.value) d2.value = ''; d2.min = d1.value || key(today); useDates(); };
+d1.addEventListener('change', onD1); d1.addEventListener('input', onD1);
+d2.addEventListener('change', useDates); d2.addEventListener('input', useDates);
+document.getElementById('dclear').addEventListener('click', () => { d1.value = ''; d2.value = ''; d2.min = key(today); render(); });
+const drawChips = () => {
+  cuando.innerHTML = Object.entries(ranges).map(([k,v]) => `<option value="${k}"${state.r===k ? ' selected' : ''}>${v[0]}</option>`).join('');
+  fechasRow.hidden = state.r !== 'fechas';
+  catBox.innerHTML = cats.map(c => `<option value="${esc(c)}"${state.c===c ? ' selected' : ''}>${c === 'Todas' ? 'Todos los planes' : c === GRATIS ? 'Planes gratis' : esc(c)}</option>`).join('');
+};
+const save = () => { try { localStorage.setItem('sevilla-filtros', JSON.stringify({r:state.r, c:state.c})); } catch(e) {} };
+
+const norm = s => String(s ?? '').toLowerCase().normalize('NFD').replace(/[\u0300-\u036f]/g, '').replace(/[^a-z0-9ñ]+/g, ' ');
+const startAt = e => { const d = parse(e.d); const m = /^(\d{1,2})[:.](\d{2})/.exec(e.h || ''); if (m) d.setHours(+m[1], +m[2]); return d; };
+const cdFmt = ms => { if (ms <= 0) return '¡Empieza ya!'; const s = Math.floor(ms / 1000), d = Math.floor(s / 86400), h = Math.floor(s % 86400 / 3600), m = Math.floor(s % 3600 / 60), x = s % 60; const p = n => String(n).padStart(2, '0'); return 'Faltan ' + (d ? d + ' d ' : '') + p(h) + ' h ' + p(m) + ' min ' + p(x) + ' s'; };
+const cdHtml = e => { const t = startAt(e).getTime(), diff = t - Date.now(); if (diff > 3 * 864e5) return ''; if (diff <= 0) return parse(e.d).getTime() === today.getTime() && !/^\d/.test(e.h || '') ? '<div><span class="cd">¡Es hoy!</span></div>' : ''; return `<div><span class="cd" data-t="${t}">${cdFmt(diff)}</span></div>`; };
+const cdTick = () => { for (const el of document.querySelectorAll('.cd[data-t]')) el.textContent = cdFmt(+el.dataset.t - Date.now()); };
+const matches = (e, words) => { if (!words.length) return true; const hay = norm([e.t, e.l, e.c, e.n, e.p].join(' ')); return words.every(w => hay.includes(w)); };
+const collect = (from, to, cat, words) => {
+  const days = new Map();
+  for (const e of ev) {
+    if (!inCat(e, cat)) continue;
+    if (!matches(e, words)) continue;
+    const s = parse(e.d), f = parse(e.f || e.d);
+    if (f < from || s > to) continue;
+    const show = s < from ? from : s;
+    const k = key(show);
+    if (!days.has(k)) days.set(k, []);
+    days.get(k).push({...e, ongoing: s < from || e.f});
+  }
+  return days;
+};
+const countOf = days => [...days.values()].reduce((n, a) => n + a.length, 0);
+const render = () => {
+  const q = state.q.trim();
+  const words = norm(q).split(' ').filter(Boolean);
+  const searching = words.length > 0;
+  const far = addDays(today, 365);
+  const R = rng();
+  const byDates = state.r === 'fechas';
+  const from = searching && !byDates ? today : R[1];
+  const to = searching && !byDates ? far : R[2];
+  let days = collect(from, to, state.c, words);
+  let note = '';
+  if (!countOf(days) && state.c !== 'Todas') {
+    if (searching) {
+      const all = collect(from, to, 'Todas', words);
+      if (countOf(all)) { days = all; note = `No hay nada de ${state.c} que coincida con «${q}». Te mostramos lo que hay en el resto de la agenda.`; }
+    } else {
+      const later = collect(today, far, state.c, []);
+      if (countOf(later)) { days = later; note = `No hay planes de ${state.c} para «${byDates ? R[0] : R[0].toLowerCase()}». Estos son los próximos de ${state.c}.`; }
+    }
+  }
+  const keys = [...days.keys()].sort();
+  const total = countOf(days);
+  const catTxt = state.c !== 'Todas' ? ' · ' + state.c : '';
+  document.getElementById('count').textContent = note || (searching
+    ? (total ? `${total} resultado${total>1?'s':''} para «${q}»${catTxt}` : '')
+    : (total ? `${total} plan${total>1?'es':''} · ${byDates ? R[0] : R[0].toLowerCase()}${catTxt}` : ''));
+  document.getElementById('out').innerHTML = keys.length ? keys.map(k => {
+    const d = parse(k);
+    const items = days.get(k).sort((a,b) => (a.ongoing?1:0)-(b.ongoing?1:0) || String(a.h).localeCompare(String(b.h)));
+    return `<section class="day"><div class="date"><div class="n">${d.getDate()}</div><div class="w">${esc(d.toLocaleDateString('es-ES',{weekday:'long'}))}<br>${esc(d.toLocaleDateString('es-ES',{month:'short'}))}</div></div><div>${items.map(e => `
+      <article class="ev"><div class="time">${esc(/^\d/.test(e.h) ? e.h.slice(0,5) : '—')}</div><div>
+        <h3>${esc(e.t)}</h3>${cdHtml(e)}
+        <div class="meta"><span class="tag">${esc(e.c)}</span><span>${esc(e.l)}</span> · <span>${esc(e.h)}</span> · <span>${esc(e.p)}</span></div>
+        ${e.f ? `<div class="meta">Hasta el ${esc(parse(e.f).toLocaleDateString('es-ES',{day:'numeric',month:'long'}))}</div>` : ''}
+        ${e.n ? `<div class="meta">${esc(e.n)}</div>` : ''}
+        ${srcHtml(e)}
+      </div></article>`).join('')}</div></section>`;
+  }).join('') : (searching
+    ? `<p class="empty">En este momento no hay información sobre «${esc(q)}». Prueba con otro artista, sala o plan, o vuelve en unas horas: la agenda se actualiza varias veces al día.</p>`
+    : `<p class="empty">En este momento no hay planes${state.c !== 'Todas' ? ' de ' + esc(state.c) : ''} ${byDates ? esc(R[0]) : 'en la agenda'}. Vuelve pronto: la actualizamos varias veces al día.</p>`);
+  renderVentas(words, byDates ? [R[1], R[2]] : null);
+};
+
+cuando.addEventListener('change', () => { state.r = cuando.value; save(); drawChips(); render(); if (state.r === 'fechas' && !d1.value) { try { d1.showPicker(); } catch (err) { d1.focus(); } } });
+catBox.addEventListener('change', () => { state.c = catBox.value; save(); drawChips(); render(); });
+document.getElementById('q').addEventListener('input', e => { state.q = e.target.value; render(); });
+document.getElementById('q').addEventListener('keydown', e => { if (e.key === 'Enter') { e.preventDefault(); state.q = e.target.value; render(); e.target.blur(); } });
+const fmtEv = d => d.toLocaleDateString('es-ES', d.getFullYear() === today.getFullYear() ? {weekday:'long', day:'numeric', month:'long'} : {weekday:'long', day:'numeric', month:'long', year:'numeric'});
+let ventasAll = false;
+const renderVentas = (words, span) => {
+const vitems = ev.filter(e => e.v && parse(e.f || e.d) >= today && inCat(e, state.c) && matches(e, words) && (!span || (parse(e.d) <= span[1] && parse(e.f || e.d) >= span[0]))).map(e => {
+  const ya = e.v === 'ya' || parse(e.v) < today;
+  return {...e, ya, dd: ya ? -1 : Math.round((parse(e.v) - today) / 864e5)};
+}).sort((a,b) => (a.ya - b.ya) || (a.ya ? a.d.localeCompare(b.d) : a.v.localeCompare(b.v)));
+document.getElementById('ventas').hidden = !vitems.length;
+document.getElementById('ventasOut').innerHTML = '';
+const LIM = 4, extra = vitems.length - LIM;
+const shown = ventasAll || extra <= 0 ? vitems : vitems.slice(0, LIM);
+if (vitems.length) {
+  document.getElementById('ventasOut').innerHTML = '<div class="vgrid">' + shown.map(e => {
+    const badge = e.ya ? '<span class="vbadge ya">Ya a la venta</span>'
+      : e.dd === 0 ? '<span class="vbadge">¡Salen hoy a la venta!</span>'
+      : e.dd <= 7 ? `<span class="vbadge">Salen a la venta en ${e.dd} día${e.dd > 1 ? 's' : ''}</span>`
+      : '<span class="vbadge">Próxima venta</span>';
+    const venta = e.ya ? '' : `<div class="meta"><b>Venta: ${esc(fmtEv(parse(e.v)))}${e.vh ? ', ' + esc(e.vh) : ''}</b></div>`;
+    return `<article class="vcard${e.ya ? '' : ' pronto'}">${badge}<h3>${esc(e.t)}</h3>${cdHtml(e)}
+      <div class="meta">${esc(fmtEv(parse(e.d)))} · ${esc(e.l)}</div>${venta}
+      <div class="meta">${esc(e.p)}</div>${e.n ? `<div class="meta">${esc(e.n)}</div>` : ''}
+      ${srcHtml(e)}</article>`;
+  }).join('') + '</div>' + (extra > 0 ? `<p style="margin:16px 0 0"><button type="button" class="chip" id="vmore" aria-expanded="${ventasAll}">${ventasAll ? 'Ver menos' : 'Ver todas las entradas (' + vitems.length + ')'}</button></p>` : '');
+  const vm = document.getElementById('vmore');
+  if (vm) vm.addEventListener('click', () => { ventasAll = !ventasAll; renderVentas(words, span); if (!ventasAll) document.getElementById('ventas').scrollIntoView({block: 'start'}); });
+}
+};
+drawChips(); render();
+setInterval(cdTick, 1000);
+})();
+</script>
+</body>
+</html>
