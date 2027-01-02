@@ -34,6 +34,11 @@ a{color:inherit}
 .hero h1 small{font-size:.6em;font-weight:600;margin-left:.35em;color:#fff}
 .hero p{color:#cfdaf2;margin:0;font-size:14px}
 .today{position:absolute;z-index:1;top:clamp(14px,2.2vw,26px);left:max(5vw,16px,calc((100% - 1240px)/2));margin:0;background:var(--albero);color:#13203d;font-weight:600;padding:6px 12px;border-radius:4px;font-size:15px;box-shadow:0 2px 10px rgba(0,0,0,.25)}
+.tg{display:inline-flex;align-items:center;gap:8px;margin-left:auto;align-self:center;font:600 15px Inter,sans-serif;padding:8px 16px;border-radius:20px;background:#229ED9;color:#fff;text-decoration:none;white-space:nowrap}
+.tg:hover{filter:brightness(1.08)}
+.tg:focus-visible{outline:3px solid var(--albero);outline-offset:2px}
+.tg svg{width:18px;height:18px;fill:currentColor;flex:none}
+@media(max-width:700px){.tg{margin:8px 0 2px}}
 .tiles{height:26px;background:repeating-linear-gradient(90deg,#fff 0 22px,var(--albero) 22px 26px,#fff 26px 48px,var(--blue) 48px 52px);opacity:.95}
 @media(max-width:700px){.hero{min-height:460px;background-position:center,50% center,center}.hero h1 small{display:block;margin:2px 0 0}}
 </style>
@@ -42,6 +47,7 @@ a{color:inherit}
   <div class="bar">
    <h1><b>vamonomiarma</b><small>qué hacer en Sevilla hoy, este finde y esta semana</small></h1>
    <p>Conciertos, teatro, humor, Navidad y exposiciones, actualizado varias veces al día.</p>
+   <a class="tg" href="https://t.me/vamonomiarma" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M21.9 4.3 18.7 19.4c-.2 1-.9 1.3-1.7.8l-4.8-3.6-2.3 2.2c-.3.3-.5.5-1 .5l.3-4.9 8.9-8c.4-.3-.1-.5-.6-.2L6.5 13.1l-4.7-1.5c-1-.3-1-1 .2-1.5L20.5 3c.9-.3 1.6.2 1.4 1.3z"/></svg>Avisos en Telegram</a>
   </div>
   <template class="scene-old">
    <svg viewBox="0 0 400 300" preserveAspectRatio="xMidYMax meet">
@@ -162,12 +168,13 @@ footer .cols{display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr
 <footer class="band">
  <div class="cols">
   <div><h2>Cómo funciona</h2><p>Cada mañana repasamos las agendas y webs oficiales de la ciudad y añadimos los planes nuevos. Horarios y precios pueden cambiar: confirma siempre en el enlace de la fuente antes de ir.</p><p id="upd"></p><p><strong>Privacidad y cookies:</strong> esta web no usa cookies de seguimiento ni publicidad, ni carga servicios de terceros. Solo guarda en tu propio navegador los filtros que eliges, para recordarlos en tu próxima visita. Algunos botones de «Comprar entradas» son enlaces de afiliado: si compras a través de ellos podemos recibir una pequeña comisión, sin que a ti te cueste nada más. Siempre enlazamos a la venta oficial, nunca a reventa.</p></div>
+  <div><h2>Síguenos en Telegram</h2><p>Únete al canal <a href="https://t.me/vamonomiarma" target="_blank" rel="noopener">@vamonomiarma</a> y te avisamos al momento de los nuevos conciertos y de cuándo salen a la venta las entradas.</p></div>
   <div><h2>¿Organizas un evento?</h2><p>Si quieres que tu concierto, obra o actividad aparezca en la agenda, escríbenos a través de nuestras redes.</p></div>
  </div>
 </footer>
 
 <script type="application/json" id="datos">
-{"actualizado":"2027-01-01","eventos":[]}
+{"actualizado":"2027-01-02","eventos":[]}
 </script>
 <script>
 (async () => {
