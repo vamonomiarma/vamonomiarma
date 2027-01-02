@@ -130,7 +130,7 @@ ${body}
 </html>
 `;
 
-const itemLi = e => `<li><a href="/evento/${esc(e.u)}/">${esc(e.t)}</a><span class="meta">${esc(fmtShort(e.d))}${e.f ? ' – ' + esc(fmtShort(e.f)) : ''} · ${esc(e.l)} · ${esc(e.p)}</span></li>`;
+const itemLi = e => `<li><a href="/evento/${esc(e.u)}/">${esc(e.t)}</a><span class="meta">${esc(fmtShort(e.d))}${e.f ? ' – ' + esc(fmtShort(e.f)) : ''} · ${esc(e.l)}${e.b ? ' (' + esc(e.b) + ')' : ''} · ${esc(e.p)}</span></li>`;
 
 // ---------- páginas de evento ----------
 const urls = [{ loc: SITE + '/', freq: 'hourly', pri: '1.0' }];
@@ -160,6 +160,7 @@ for (const e of eventos) {
 <dt>Cuándo</dt><dd>${esc(fecha)}</dd>
 <dt>Hora</dt><dd>${esc(e.h || 'Consultar')}</dd>
 <dt>Dónde</dt><dd>${vk ? `<a href="/lugar/${esc(vk)}/">${esc(e.l)}</a>` : esc(e.l)}, Sevilla</dd>
+${e.b ? `<dt>Barrio</dt><dd>${esc(e.b)}</dd>` : ''}
 <dt>Precio</dt><dd>${esc(e.p)}</dd>
 ${venta ? `<dt>Entradas</dt><dd>${esc(venta)}</dd>` : ''}
 </dl></div>
