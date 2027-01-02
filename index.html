@@ -103,7 +103,7 @@ a{color:inherit}
 @media(max-width:600px){.controls{position:static}}
 </style>
 <nav class="controls" aria-label="Filtros">
- <div class="row filtros"><select class="sel" id="cuando" aria-label="Cuándo"></select><select class="sel" id="cats" aria-label="Tipo de plan"></select><input class="search" id="q" type="search" enterkeyhint="search" placeholder="Buscar artista, sala o plan" aria-label="Buscar"></div>
+ <div class="row filtros"><select class="sel" id="cuando" aria-label="Cuándo"></select><select class="sel" id="cats" aria-label="Tipo de plan"></select><input class="search" id="q" type="search" enterkeyhint="search" placeholder="Buscar artista, sala, barrio o plan" aria-label="Buscar"></div>
  <div class="row dates" id="fechas" hidden><label>Desde <input type="date" id="d1"></label><label>Hasta <input type="date" id="d2"></label><button type="button" id="dclear">Borrar</button><span class="hint">Para un solo día, rellena solo «Desde».</span></div>
 
 </nav>
@@ -246,7 +246,10 @@ const startAt = e => { const d = parse(e.d); const m = /^(\d{1,2})[:.](\d{2})/.e
 const cdFmt = ms => { if (ms <= 0) return '¡Empieza ya!'; const s = Math.floor(ms / 1000), d = Math.floor(s / 86400), h = Math.floor(s % 86400 / 3600), m = Math.floor(s % 3600 / 60), x = s % 60; const p = n => String(n).padStart(2, '0'); return 'Faltan ' + (d ? d + ' d ' : '') + p(h) + ' h ' + p(m) + ' min ' + p(x) + ' s'; };
 const cdHtml = e => { const t = startAt(e).getTime(), diff = t - Date.now(); if (diff > 3 * 864e5) return ''; if (diff <= 0) return parse(e.d).getTime() === today.getTime() && !/^\d/.test(e.h || '') ? '<div><span class="cd">¡Es hoy!</span></div>' : ''; return `<div><span class="cd" data-t="${t}">${cdFmt(diff)}</span></div>`; };
 const cdTick = () => { for (const el of document.querySelectorAll('.cd[data-t]')) el.textContent = cdFmt(+el.dataset.t - Date.now()); };
-const matches = (e, words) => { if (!words.length) return true; const hay = norm([e.t, e.l, e.c, e.n, e.p].join(' ')); return words.every(w => hay.includes(w)); };
+let qPhrase = '';
+const hayOf = e => ' ' + norm([e.t, e.l, e.b, e.c, e.n, e.p].join(' ')).replace(/\s+/g, ' ').trim() + ' ';
+const matches = (e, words) => { if (!words.length) return true; const hay = hayOf(e); if (qPhrase) return hay.includes(' ' + qPhrase + ' '); return words.every(w => hay.includes(w)); };
+const barrioTxt = e => e.b && !norm(e.l).includes(norm(e.b)) ? ' · ' + esc(e.b) : '';
 const collect = (from, to, cat, words) => {
   const days = new Map();
   for (const e of ev) {
@@ -266,6 +269,7 @@ const render = () => {
   const q = state.q.trim();
   const words = norm(q).split(' ').filter(Boolean);
   const searching = words.length > 0;
+  qPhrase = words.length > 1 && ev.some(e => hayOf(e).includes(' ' + words.join(' ') + ' ')) ? words.join(' ') : '';
   const far = addDays(today, 365);
   const R = rng();
   const byDates = state.r === 'fechas';
@@ -294,7 +298,7 @@ const render = () => {
     return `<section class="day"><div class="date"><div class="n">${d.getDate()}</div><div class="w">${esc(d.toLocaleDateString('es-ES',{weekday:'long'}))}<br>${esc(d.toLocaleDateString('es-ES',{month:'short'}))}</div></div><div>${items.map(e => `
       <article class="ev"><div class="time">${esc(/^\d/.test(e.h) ? e.h.slice(0,5) : '—')}</div><div>
         <h3>${esc(e.t)}</h3>${cdHtml(e)}
-        <div class="meta"><span class="tag">${esc(e.c)}</span><span>${esc(e.l)}</span> · <span>${esc(e.h)}</span> · <span>${esc(e.p)}</span></div>
+        <div class="meta"><span class="tag">${esc(e.c)}</span><span>${esc(e.l)}${barrioTxt(e)}</span> · <span>${esc(e.h)}</span> · <span>${esc(e.p)}</span></div>
         ${e.f ? `<div class="meta">Hasta el ${esc(parse(e.f).toLocaleDateString('es-ES',{day:'numeric',month:'long'}))}</div>` : ''}
         ${e.n ? `<div class="meta">${esc(e.n)}</div>` : ''}
         ${srcHtml(e)}
@@ -328,7 +332,7 @@ if (vitems.length) {
       : '<span class="vbadge">Próxima venta</span>';
     const venta = e.ya ? '' : `<div class="meta"><b>Venta: ${esc(fmtEv(parse(e.v)))}${e.vh ? ', ' + esc(e.vh) : ''}</b></div>`;
     return `<article class="vcard${e.ya ? '' : ' pronto'}">${badge}<h3>${esc(e.t)}</h3>${cdHtml(e)}
-      <div class="meta">${esc(fmtEv(parse(e.d)))} · ${esc(e.l)}</div>${venta}
+      <div class="meta">${esc(fmtEv(parse(e.d)))} · ${esc(e.l)}${barrioTxt(e)}</div>${venta}
       <div class="meta">${esc(e.p)}</div>${e.n ? `<div class="meta">${esc(e.n)}</div>` : ''}
       ${srcHtml(e)}</article>`;
   }).join('') + '</div>' + (extra > 0 ? `<p style="margin:16px 0 0"><button type="button" class="chip" id="vmore" aria-expanded="${ventasAll}">${ventasAll ? 'Ver menos' : 'Ver todas las entradas (' + vitems.length + ')'}</button></p>` : '');
