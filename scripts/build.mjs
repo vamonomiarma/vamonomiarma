@@ -9,6 +9,7 @@ import fs from 'node:fs';
 import path from 'node:path';
 
 const SITE = 'https://vamonomiarma.com';
+const GOATCOUNTER = '<script data-goatcounter="https://vamonomiarma.goatcounter.com/count" async src="//gc.zgo.at/count.js"></script>';
 const OUT = '_site';
 const AWIN_ID = '3208486';
 const root = process.cwd();
@@ -126,6 +127,7 @@ ${body}
 </main>
 <footer><p>vamonomiarma · agenda de conciertos, teatro y planes en Sevilla, actualizada varias veces al día. Horarios y precios pueden cambiar: confirma siempre en la fuente antes de ir.</p>
 <p><a href="/">Agenda completa</a> · <a href="/privacidad/">Privacidad y cookies</a>${hasAviso ? ' · <a href="/aviso-legal/">Aviso legal</a>' : ''}</p></footer>
+${GOATCOUNTER}
 </body>
 </html>
 `;
@@ -205,7 +207,9 @@ write('privacidad/index.html', page({
   body: `<h1>Privacidad y cookies</h1>
 ${legal.nombre ? `<p><strong>Responsable:</strong> ${esc(legal.nombre)}${legal.nif ? ', NIF ' + esc(legal.nif) : ''}. Contacto: ${contacto}.</p>` : ''}
 <h2>Qué datos recogemos</h2>
-<p>Ninguno. vamonomiarma.com no tiene registro de usuarios, formularios ni herramientas de analítica o publicidad, y no crea perfiles de los visitantes.</p>
+<p>vamonomiarma.com no tiene registro de usuarios, formularios ni publicidad, y no crea perfiles de los visitantes.</p>
+<h2>Estadísticas de visitas</h2>
+<p>Para saber cuántas personas visitan la web y qué páginas interesan más, usamos <a href="https://www.goatcounter.com/" rel="noopener">GoatCounter</a>, un contador de visitas que no usa cookies, no guarda tu dirección IP completa ni crea perfiles, y no permite identificarte. Solo registra datos agregados, como la página vista, la web desde la que llegas, el tipo de dispositivo y el país. Al no usar cookies ni identificadores, no requiere tu consentimiento.</p>
 <h2>Qué guarda la web en tu navegador</h2>
 <p>Solo los filtros que eliges en la agenda (por ejemplo, «Próximos 7 días» o «Conciertos»), para recordarlos en tu próxima visita. Se guardan en el almacenamiento local de tu propio navegador, no se envían a ningún servidor y puedes borrarlos cuando quieras desde los ajustes del navegador. Al ser imprescindibles para una función que tú pides, no requieren consentimiento.</p>
 <h2>Alojamiento</h2>
@@ -265,6 +269,8 @@ rep('<div class="tiles"></div>\n<footer', `<section id="indice"><details><summar
 <footer`, 'índice antes del pie');
 rep('</footer>', ` <p class="legal-links" style="max-width:1240px;margin:20px auto 0"><a href="/privacidad/">Privacidad y cookies</a>${hasAviso ? ' · <a href="/aviso-legal/">Aviso legal</a>' : ''}</p>
 </footer>`, 'pie');
+rep('ni carga servicios de terceros.', 'y solo usa un contador de visitas anónimo y sin cookies (GoatCounter).', 'texto de privacidad del pie');
+rep('</body>', `${GOATCOUNTER}\n</body>`, 'contador de visitas');
 write('index.html', index);
 
 // ---------- archivos estáticos ----------
